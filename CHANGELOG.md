@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Planned
+- Batch push notification sending
+- Push notification templates
+- Delivery analytics and reporting
+- Silent push support for background updates
+- Topic-based subscriptions
+
+## [1.14.0] - 2026-12-03
+
 ### Added
 - **`notiva.routes.enabled` route switch** (`NOTIVA_ROUTES_ENABLED`, default on) for the extension's
   HTTP routes (the `/notiva/devices` device-registration endpoints). Switching it off removes all of
@@ -18,13 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Upgrade notes
 - Requires `glueful/framework` ^1.96.0 (route switches).
 - No behaviour change by default: the routes stay registered.
-
-### Planned
-- Batch push notification sending
-- Push notification templates
-- Delivery analytics and reporting
-- Silent push support for background updates
-- Topic-based subscriptions
 
 ## [1.13.1] - 2026-11-18
 
