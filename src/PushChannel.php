@@ -417,7 +417,9 @@ class PushChannel implements RichNotificationChannel
 
         $android = array_filter([
             'priority' => $payload['android_priority'] ?? null, // NORMAL, HIGH
-            'ttl' => isset($payload['ttl']) ? (is_numeric($payload['ttl']) ? ((int)$payload['ttl']) . 's' : (string)$payload['ttl']) : null,
+            'ttl' => isset($payload['ttl'])
+                ? (is_numeric($payload['ttl']) ? ((int)$payload['ttl']) . 's' : (string)$payload['ttl'])
+                : null,
             'notification' => $notif !== [] ? $notif : null,
         ], fn($v) => $v !== null && $v !== '' && $v !== []);
 
@@ -713,7 +715,12 @@ class PushChannel implements RichNotificationChannel
 
             foreach ($targets as $sub) {
                 // Expect shape: ['endpoint' => ..., 'keys' => ['p256dh' => ..., 'auth' => ...]]
-                if (!is_array($sub) || empty($sub['endpoint']) || empty($sub['keys']['p256dh']) || empty($sub['keys']['auth'])) {
+                if (
+                    !is_array($sub)
+                    || empty($sub['endpoint'])
+                    || empty($sub['keys']['p256dh'])
+                    || empty($sub['keys']['auth'])
+                ) {
                     $this->logger->warning('Invalid WebPush subscription format');
                     continue;
                 }

@@ -10,6 +10,13 @@ declare(strict_types=1);
  */
 
 return [
+    // HTTP routes. A framework route switch (folded into the cached route table's signature),
+    // so flipping NOTIVA_ROUTES_ENABLED rebuilds the table. Off removes every route this
+    // extension registers while keeping its services, for hosts that mount their own API.
+    'routes' => [
+        'enabled' => env('NOTIVA_ROUTES_ENABLED', true),
+    ],
+
     // Default driver selection order if multiple tokens are available
     'default_order' => [
         'fcm',    // Firebase Cloud Messaging
