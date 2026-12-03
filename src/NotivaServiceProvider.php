@@ -7,9 +7,22 @@ namespace Glueful\Extensions\Notiva;
 use Glueful\Bootstrap\ApplicationContext;
 use Glueful\Extensions\Notiva\Controllers\DeviceController;
 use Glueful\Extensions\Notiva\Services\DeviceRegistry;
+use Glueful\Extensions\ServiceProvider;
 
-class NotivaServiceProvider extends \Glueful\Extensions\ServiceProvider
+class NotivaServiceProvider extends ServiceProvider
 {
+    /**
+     * The route switch routes.php gates on: `config key => default`, matching config/notiva.php.
+     * A switch (not `if (config(...))` around loadRoutesFrom()) puts the value in the cached route
+     * table's signature, so flipping it in config or `.env` rebuilds the table instead of serving
+     * stale routes.
+     *
+     * @var array<string, bool>
+     */
+    public const ROUTE_SWITCHES = [
+        'notiva.routes.enabled' => true,
+    ];
+
     private static ?string $cachedVersion = null;
 
     /**
@@ -77,6 +90,9 @@ class NotivaServiceProvider extends \Glueful\Extensions\ServiceProvider
     public function register(ApplicationContext $context): void
     {
         $this->mergeConfig('notiva', require __DIR__ . '/../config/notiva.php');
+        foreach (self::ROUTE_SWITCHES as $key => $default) {
+            $this->declareRouteSwitch($key, $default);
+        }
     }
 
     public function boot(ApplicationContext $context): void
@@ -88,6 +104,7 @@ class NotivaServiceProvider extends \Glueful\Extensions\ServiceProvider
         $this->registerNotificationChannel($this->app->get(PushChannel::class));
         $this->registerNotificationExtension($this->app->get(NotivaProvider::class));
 
+        // routes.php gates itself on the `notiva.routes.enabled` route switch.
         $this->loadRoutesFrom(__DIR__ . '/../routes.php');
 
         // Register extension metadata for CLI and diagnostics

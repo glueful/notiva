@@ -109,6 +109,7 @@ curl -s -X DELETE "$API_BASE/notiva/devices" \
   - HTTP v1 only: `NOTIVA_FCM_CREDENTIALS` (service account JSON or path) and `NOTIVA_FCM_PROJECT`
   - `NOTIVA_APNS_ENABLED`, `NOTIVA_APNS_P8_PATH`, `NOTIVA_APNS_KEY_ID`, `NOTIVA_APNS_TEAM_ID`, `NOTIVA_APNS_BUNDLE_ID`
   - `NOTIVA_WEBPUSH_ENABLED`, `NOTIVA_VAPID_PUBLIC_KEY`, `NOTIVA_VAPID_PRIVATE_KEY`, `NOTIVA_VAPID_SUBJECT`
+  - `NOTIVA_ROUTES_ENABLED` (default `true`; `notiva.routes.enabled`): route switch for the `/notiva/devices` endpoints. `false` registers none of them while push sending keeps working, e.g. when the host mounts its own API.
 
 ## Endpoints
 - Base prefix: `/notiva`
